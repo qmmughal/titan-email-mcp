@@ -200,6 +200,25 @@ npm start        # run the built server directly (reads env vars from your shell
 
 The server speaks MCP over stdio (`StdioServerTransport`) — it's not an HTTP service, so running it directly just blocks waiting for a client on stdin.
 
+### Docker (GHCR) & Testing with `mcp-vcr`
+
+Run via Docker from GitHub Container Registry:
+
+```bash
+docker run --rm -i \
+  -e TITAN_EMAIL=you@yourdomain.com \
+  -e TITAN_PASSWORD=your-app-password \
+  ghcr.io/qmmughal/titan-email-mcp:latest
+```
+
+To record and test tool responses offline with automatic credential redaction (so `TITAN_PASSWORD` never leaks into test fixtures), wrap the server with [`mcp-vcr`](https://github.com/qmmughal/mcp-vcr):
+
+```bash
+npx mcp-vcr record --cassette ./cassettes/titan.yaml -- node dist/index.js
+```
+
+See [`llms.txt`](llms.txt) for a concise machine-readable overview.
+
 **Releasing a new version** (maintainers): bump `version` in `package.json` (and the matching `version` fields in `server.json`), run `npm run build` to confirm it compiles, commit and push, then `npm publish` from `titan-mcp/`. The package only ships `dist/`, `README.md`, and `LICENSE` (see `files` in `package.json`) — source TypeScript stays GitHub-only. After the npm publish lands, update the [MCP Registry](https://registry.modelcontextprotocol.io) listing with `mcp-publisher publish` (requires `mcp-publisher login github` once per session — see the [registry quickstart](https://modelcontextprotocol.io/registry/quickstart)), then tag a GitHub release (`gh release create vX.Y.Z`) so Smithery's crawler picks up the new version via `smithery.yaml`.
 
 ## Contributing

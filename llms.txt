@@ -1,0 +1,38 @@
+# Titan Email MCP (`titan-email-mcp`)
+
+> Model Context Protocol (MCP) server connecting Claude (Desktop, Code), Cursor, Windsurf, or any MCP client directly to a **Titan Email** or **GoDaddy-hosted Titan** mailbox over IMAP/SMTP.
+
+Repository: https://github.com/qmmughal/titan-email-mcp
+npm: https://www.npmjs.com/package/titan-email-mcp
+Registry ID: `io.github.qmmughal/titan-email-mcp`
+License: MIT
+
+## Installation
+- **npx:** `npx -y titan-email-mcp`
+- **Docker (GHCR):** `docker run --rm -i -e TITAN_EMAIL=... -e TITAN_PASSWORD=... ghcr.io/qmmughal/titan-email-mcp:latest`
+- **GitHub Packages:** `npm install @qmmughal/titan-email-mcp --registry=https://npm.pkg.github.com`
+
+## Provider Presets (`TITAN_PROVIDER`)
+- `titan` (default): `imap.titan.email:993` / `smtp.titan.email:465`
+- `godaddy`: `imap.secureserver.net:993` / `smtpout.secureserver.net:465` (verified against live GoDaddy Titan mailboxes)
+
+## Environment Variables
+- `TITAN_EMAIL` (required): Mailbox address
+- `TITAN_PASSWORD` (required): Mailbox or app-specific password
+- `TITAN_PROVIDER` (optional, default `titan`): `titan` or `godaddy`
+- `TITAN_IMAP_HOST` / `TITAN_IMAP_PORT` / `TITAN_SMTP_HOST` / `TITAN_SMTP_PORT`: Explicit host/port overrides
+- `TITAN_FROM_NAME` (optional): Display name on outgoing emails
+- `TITAN_ALLOW_SEND` (optional, default `true`): Set `false` for read-only + draft-only safety mode
+- `TITAN_SENT_FOLDER` (default `Sent`) / `TITAN_DRAFTS_FOLDER` (default `Drafts`)
+
+## Tools (10)
+1. `test_connection` — Verify IMAP + SMTP credentials
+2. `list_folders` — List folders and unread/total counts
+3. `list_emails` — List recent messages in a folder
+4. `search_emails` — Filter by sender, recipient, subject, body text, date range, unread status
+5. `read_email` — Read headers, body text, and attachment metadata by UID
+6. `send_email` — Send email and copy to Sent (disabled when `TITAN_ALLOW_SEND=false`)
+7. `reply_email` — Threaded reply/reply-all or draft-only reply
+8. `save_draft` — Save message to Drafts without sending
+9. `move_email` — Move messages between folders
+10. `set_flags` — Mark messages read/unread or flagged/unflagged
